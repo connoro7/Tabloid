@@ -6,6 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const settingsBtn = document.querySelector("#settingsBtn");
   const statusMsg = document.querySelector("status");
 
+  // This bundle also runs as a content script. Only theme the extension popup.
+  if (location.protocol === "chrome-extension:") {
+    const theme = document.querySelector("#theme");
+    const themeKey = "tabloid:theme";
+    const applyTheme = (value) => {
+      theme.value = value === "dark" ? "dark" : "light";
+      document.body.dataset.tabloidTheme = theme.value;
+    };
+
+    applyTheme(localStorage.getItem(themeKey));
+    theme.addEventListener("change", () => {
+      applyTheme(theme.value);
+      localStorage.setItem(themeKey, theme.value);
+    });
+  }
+
     // Get the current tab's URL
   chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
     const url = tabs[0].url;
