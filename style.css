@@ -59,6 +59,35 @@
   --app-height: 500px;
 }
 
+body[data-tabloid-theme="light"] {
+  color-scheme: light;
+}
+
+body[data-tabloid-theme="dark"],
+body[data-tabloid-theme="dark"] #note {
+  color-scheme: dark;
+  background-color: var(--grey-900);
+  color: var(--grey-100);
+}
+
+body[data-tabloid-theme="dark"] #settingsBtn {
+  background-color: var(--grey-700);
+  color: var(--white);
+}
+
+body[data-tabloid-theme="dark"] #saveBtn {
+  background-color: var(--green-800);
+}
+
+body[data-tabloid-theme="dark"] #clearBtn {
+  background-color: var(--red-800);
+}
+
+body[data-tabloid-theme="dark"] :focus-visible {
+  outline: 2px solid var(--blue-200);
+  outline-offset: -3px;
+}
+
 #app {
   display: initial;
   width: var(--app-width);
